@@ -43,7 +43,7 @@ public class Car extends Vehicle {
 
     @Override
     public void displayInfo() {
-        System.out.print("Type: Car | ");
+        System.out.print("Type: " + getClass().getSimpleName() + " | ");
         super.displayInfo();
         System.out.println("  -> Doors: " + doors + " | Fuel Type: " + fuelType);
     }
