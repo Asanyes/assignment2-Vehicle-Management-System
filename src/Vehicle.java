@@ -14,6 +14,9 @@ public abstract class Vehicle {
     // Default (package-private) field tracks engine state within the package without public exposure.
     boolean engineRunning;
 
+    // Composition/aggregation association: each Vehicle references a Driver object (nullable).
+    private Driver driver;
+
     /**
      * Initializes common vehicle attributes.
      *
@@ -24,6 +27,7 @@ public abstract class Vehicle {
         setBrand(brand);
         setYear(year);
         this.engineRunning = false;
+        this.driver = null;
     }
 
     /**
@@ -89,5 +93,30 @@ public abstract class Vehicle {
 
     public boolean isEngineRunning() {
         return engineRunning;
+    }
+
+    public Driver getDriver() {
+        return driver;
+    }
+
+    /**
+     * Assigns a Driver to this vehicle. Passing null safely unassigns the driver.
+     * A single Driver object may be assigned to multiple Vehicle instances (aggregation).
+     *
+     * @param driver the Driver to associate with this vehicle, or null
+     */
+    public void setDriver(Driver driver) {
+        this.driver = driver;
+    }
+
+    /**
+     * Safely prints the assigned driver's details, handling null references gracefully.
+     */
+    public void displayDriverInfo() {
+        if (driver == null) {
+            System.out.println("Driver: [Unassigned]");
+        } else {
+            driver.displayDriverInfo();
+        }
     }
 }
