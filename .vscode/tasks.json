@@ -1,0 +1,32 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Compile Java (javac *.java)",
+      "type": "shell",
+      "command": "javac *.java",
+      "options": {
+        "cwd": "${workspaceFolder}/src"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$javac"
+    },
+    {
+      "label": "Compile & Run Main",
+      "type": "shell",
+      "command": "javac *.java; if ($LASTEXITCODE -eq 0) { java Main }",
+      "options": {
+        "cwd": "${workspaceFolder}/src"
+      },
+      "group": "test",
+      "problemMatcher": "$javac",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    }
+  ]
+}

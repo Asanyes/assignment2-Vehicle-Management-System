@@ -1,0 +1,19 @@
+# Compiled Java class files and VS Code output
+*.class
+bin/
+
+# Package files
+*.jar
+*.war
+*.ear
+
+# IDE and editor files
+.idea/
+*.iml
+.settings/
+.project
+.classpath
+
+# OS generated files
+.DS_Store
+Thumbs.db
